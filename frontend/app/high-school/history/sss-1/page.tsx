@@ -1,6 +1,9 @@
 // app/high-school/history/page.tsx
 import BookList from "@/app/components/common/BookList";
 import { HistorySSS1chapters, HistorySSS1basePath } from "./chapters";
+import { createCatalogMetadata } from "@/app/lib/metadata";
+
+export const metadata = createCatalogMetadata({ subjectName: "History", subjectSlug: "history", levelName: "SSS 1", levelSlug: "sss-1" });
 
 export default function HistoryHighSchoolBooks() {
   return (

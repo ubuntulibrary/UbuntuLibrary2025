@@ -1,75 +1,106 @@
-"use client";
+import { BookOpen, Compass, GraduationCap, Layers } from "lucide-react";
+import {
+  AcademicCard,
+  PageContainer,
+  SectionContainer,
+  SectionHeading,
+} from "@/app/components/ui";
+import { HighSchoolHero } from "@/app/components/high-school/HighSchoolHero";
+import { HighSchoolBreadcrumb } from "@/app/components/high-school/HighSchoolBreadcrumb";
+import { SubjectDirectory } from "@/app/components/high-school/SubjectDirectory";
+import { createPageMetadata } from "@/app/lib/metadata";
 
-import Link from "next/link";
-import { motion } from "framer-motion";
-import { BookOpen, Clock, LineChart, Scale, Type, Sigma, Calculator, FlaskConical, 
-  Sprout, Atom, Dna, Globe, Landmark, FileSpreadsheet, TrendingUp } from "lucide-react";
+export const metadata = createPageMetadata({
+  title: "High School Books",
+  description:
+    "Explore secondary-school subjects, class levels, and chapter resources in the Pan-African Library high school collection.",
+  path: "/high-school",
+});
 
-export default function HighSchool() {
-  const subjects = [
-    { name: "History", icon: <Clock className="w-6 h-6" />, href: "/high-school/history" },
-    { name: "English Literature", icon: <BookOpen className="w-6 h-6" />, href: "/high-school/english-literature" },
-    { name: "Economics", icon: <LineChart className="w-6 h-6" />, href: "/high-school/economics" },
-    { name: "Civic Education", icon: <Scale className="w-6 h-6" />, href: "/high-school/civic-education" },
-    { name: "English", icon: <Type className="w-6 h-6" />, href: "/high-school/english" },
-    { name: "Further Mathematics", icon: <Sigma className="w-6 h-6" />, href: "/high-school/further-mathematics" },
-    { name: "Mathematics", icon: <Calculator className="w-6 h-6" />, href: "/high-school/mathematics" },
-    { name: "Chemistry", icon: <FlaskConical className="w-6 h-6" />, href: "/high-school/chemistry" },
-    { name: "Agricultural Science", icon: <Sprout className="w-6 h-6" />, href: "/high-school/agricultural-science" },
-    { name: "Physics", icon: <Atom className="w-6 h-6" />, href: "/high-school/physics" },
-    { name: "Biology", icon: <Dna className="w-6 h-6" />, href: "/high-school/biology" },
-    { name: "Geography", icon: <Globe className="w-6 h-6" />, href: "/high-school/geography" },
-    { name: "Government", icon: <Landmark className="w-6 h-6" />, href: "/high-school/government" },
-    { name: "Accounting", icon: <FileSpreadsheet className="w-6 h-6" />, href: "/high-school/accounting" },
-    { name: "Commerce", icon: <TrendingUp className="w-6 h-6" />, href: "/high-school/commerce" },
-  ];
+const steps = [
+  {
+    number: "01",
+    title: "Choose a subject",
+    description:
+      "Browse the full subject directory or search by name to find the subject you need.",
+    icon: Compass,
+  },
+  {
+    number: "02",
+    title: "Select a class level",
+    description:
+      "Subjects organized for senior secondary school open a clear SSS 1–3 level picker.",
+    icon: Layers,
+  },
+  {
+    number: "03",
+    title: "Read by chapter",
+    description:
+      "Open a chapter catalog, then choose an individual chapter resource to read.",
+    icon: BookOpen,
+  },
+];
 
+export default function HighSchoolPage() {
   return (
-    <div className="flex flex-col items-center ">
-      {/* Hero Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="text-center mb-10"
-      >
-        <h1 className="text-2xl md:text-6xl font-bold md:mb-4 mb-1 tracking-tight">
-          High School — <Link href="/" className="text-blue-600 dark:text-blue-400">Ubuntu Library</Link>
-        </h1>
-        <p className="text-sm md:text-xl text-zinc-600 dark:text-zinc-400 max-w-xl mx-auto">
-          Discover, read, and explore educational content designed to help you grow your knowledge — anytime, anywhere.
-        </p>
-      </motion.div>
+    <>
+      <HighSchoolHero />
 
-      {/* Navigation Grid */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.95 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.3, duration: 0.5 }}
-        className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 w-full max-w-240"
-      >
-        {subjects.map((subject, index) => (
-          <Link
-            key={index}
-            href={subject.href}
-            className="group p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-sm hover:shadow-md hover:border-blue-500 dark:hover:border-blue-400 transition-all duration-300"
-          >
-            <div className="flex items-center gap-4">
-              <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400">
-                {subject.icon}
-              </div>
-              <div>
-                <h3 className="text-lg font-semibold group-hover:text-blue-600 dark:group-hover:text-blue-400">
-                  {subject.name}
-                </h3>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                  Explore {subject.name} materials
-                </p>
-              </div>
-            </div>
-          </Link>
-        ))}
-      </motion.div>
-    </div>
+      <SectionContainer id="subjects" spacing="default" className="bg-subtle">
+        <HighSchoolBreadcrumb />
+
+        <PageContainer className="mt-6">
+          <SectionHeading
+            eyebrow="Subject directory"
+            title="Choose a subject"
+            description="Browse every available subject or search by name. Subjects with class levels open a level picker; the remaining subjects open their chapter catalog directly."
+            accent
+          />
+
+          <div className="mt-8">
+            <SubjectDirectory />
+          </div>
+        </PageContainer>
+      </SectionContainer>
+
+      <SectionContainer spacing="default" className="bg-page">
+        <PageContainer>
+          <SectionHeading
+            eyebrow="How it works"
+            title="From subject to chapter"
+            description="A simple path through the high school collection, designed to keep the learning material easy to find."
+            accent
+          />
+
+          <div className="mt-8 grid gap-4 md:grid-cols-3">
+            {steps.map((step) => {
+              const Icon = step.icon;
+
+              return (
+                <AcademicCard key={step.number} variant="default" className="flex flex-col">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="type-caption font-semibold tracking-[0.16em] text-gold-text">
+                      {step.number}
+                    </span>
+                    <span className="flex size-10 items-center justify-center rounded-control bg-subtle text-primary">
+                      <Icon className="size-5" aria-hidden="true" />
+                    </span>
+                  </div>
+                  <h3 className="type-card mt-5 text-ink">{step.title}</h3>
+                  <p className="type-secondary mt-2 text-ink-secondary">{step.description}</p>
+                </AcademicCard>
+              );
+            })}
+          </div>
+
+          <div className="mt-10 flex items-center gap-3 rounded-card border border-gold bg-gold-surface p-4 text-ink-secondary md:p-5">
+            <GraduationCap className="size-6 shrink-0 text-gold-text" aria-hidden="true" />
+            <p className="type-secondary">
+              All listed subjects and chapters are available now in the high school collection.
+            </p>
+          </div>
+        </PageContainer>
+      </SectionContainer>
+    </>
   );
 }

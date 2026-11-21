@@ -1,8 +1,12 @@
 // app/high-school/history/reader/layout.tsx
 
+import { createReaderMetadata } from "@/app/lib/metadata";
+
+export const metadata = createReaderMetadata({ subjectName: "Biology", subjectSlug: "biology", levelName: "SSS 1", levelSlug: "sss-1" });
+
 export default function ReaderLayout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="min-h-screen -mx-6">
+    <div className="h-full">
       {children} {/* no padding */}
     </div>
   );

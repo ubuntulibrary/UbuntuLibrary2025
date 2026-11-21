@@ -1,6 +1,12 @@
 // app/high-school/history/page.tsx
 import BookList from "@/app/components/common/BookList";
 import { FurtherMathematicschapters, FurtherMathematicsbasePath } from "./chapters";
+import { createCatalogMetadata } from "@/app/lib/metadata";
+
+export const metadata = createCatalogMetadata({
+  subjectName: "Further Mathematics",
+  subjectSlug: "further-mathematics",
+});
 
 export default function FurtherMathematicsHighSchoolBooks() {
   return (

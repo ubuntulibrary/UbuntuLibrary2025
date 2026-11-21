@@ -1,6 +1,9 @@
 // app/high-school/Chemistry/page.tsx
 import BookList from "@/app/components/common/BookList";
 import { ChemistrySSS2chapters, ChemistrySSS2basePath } from "./chapters";
+import { createCatalogMetadata } from "@/app/lib/metadata";
+
+export const metadata = createCatalogMetadata({ subjectName: "Chemistry", subjectSlug: "chemistry", levelName: "SSS 2", levelSlug: "sss-2" });
 
 export default function ChemistryHighSchoolBooks() {
   return (

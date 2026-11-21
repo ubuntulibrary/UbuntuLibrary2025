@@ -1,31 +1,49 @@
 // app/layout.tsx
 
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Inter, Source_Serif_4 } from "next/font/google";
 import "./globals.css";
-import Navbar from "./components/Navbar";
-import Footer from "./components/footer";
+import AppShell from "./components/AppShell";
+import { APP_NAME } from "./components/navigation";
+import { createPageMetadata } from "./lib/metadata";
+import { getSiteUrl } from "./lib/site";
 
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  fallback: ["ui-sans-serif", "system-ui", "sans-serif"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+const sourceSerif = Source_Serif_4({
+  variable: "--font-source-serif-4",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+  fallback: ["ui-serif", "Georgia", "serif"],
 });
+
+const rootMetadata = createPageMetadata({ title: APP_NAME, path: "/" });
+const siteUrl = getSiteUrl();
 
 export const metadata: Metadata = {
-  title: "Ubuntu Library",
-  description: "A digital library for African knowledge and learning",
-
-  icons: {
-    icon: "/favicon.ico", // Default favicon
-    shortcut: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
+  ...rootMetadata,
+  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
+  title: {
+    default: APP_NAME,
+    template: `%s | ${APP_NAME}`,
   },
+  openGraph: {
+    ...rootMetadata.openGraph,
+    title: APP_NAME,
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f8f5eb" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1711" },
+  ],
 };
 
 export default function RootLayout({
@@ -38,16 +56,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased
-        bg-zinc-50 dark:bg-black text-zinc-800 dark:text-zinc-100 font-sans min-h-screen`}
+        className={`${inter.variable} ${sourceSerif.variable} antialiased min-h-screen bg-page text-ink font-sans`}
       >
-        <Navbar />
-        <main className="min-h-screen md:my-0 md:pt-20 pt-8">
-          <div className="px-6 pt-8">
-            {children}
-          </div>
-        </main>
-        <Footer />
+        <AppShell>{children}</AppShell>
       </body>
     </html>
 

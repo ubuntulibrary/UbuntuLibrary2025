@@ -2,98 +2,132 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import Image from "next/image";
+import { APP_NAME, APP_TAGLINE, globalNavigation } from "./navigation";
+import { BrandLogo, Button } from "./ui";
 
 export default function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
 
-  const links = [
-    { name: "Home", href: "/" },
-    { name: "High School", href: "/high-school" },
-    { name: "Philosophy", href: "/philosophy" },
-    { name: "Politics", href: "/politics" },
-    { name: "Novels", href: "/novels" },
-    { name: "Languages", href: "/languages" },
-  ];
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setOpen(false);
+        document.getElementById("mobile-menu-toggle")?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   const isActive = (href: string) => {
+    if (!pathname) return false;
     if (href === "/") return pathname === "/";
-    return pathname.startsWith(href);
+    return pathname === href || pathname.startsWith(`${href}/`);
   };
 
   return (
-    <div>
-      {pathname && !pathname.includes("/reader") && (
-        <nav className="fixed top-0 left-0 w-full z-50 bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 shadow-sm">
-          <div className="max-w-6xl mx-auto flex items-center justify-between px-4 md:py-1">
-            {/* Brand */}
-            <Link
-              href="/"
-              className="text-xl font-bold text-blue-600 dark:text-blue-400 py-2"
-            >
-              {/* Ubuntu Library */}
-              <div className="relative w-8 h-8 md:w-14 md:h-14">
-                <Image
-                  src="/images/roundLogo.png"
-                  alt="Ubuntu Library"
-                  fill
-                  className="object-contain"
-                />
-              </div>
-            </Link>
+    <header className="sticky top-0 z-50 border-b border-line bg-card shadow-card">
+      <div className="mx-auto flex h-16 w-full max-w-[var(--layout-wide)] items-center justify-between gap-3 px-5 md:h-20 md:px-8">
+        <Link
+          href="/"
+          className="flex min-h-11 min-w-0 items-center gap-3 rounded-control"
+          aria-label={`${APP_NAME} home`}
+        >
+          <BrandLogo size={44} priority className="shrink-0" />
+          <span className="hidden min-w-0 flex-col leading-tight sm:flex">
+            <span className="type-card truncate text-ink">{APP_NAME}</span>
+            <span className="type-caption truncate text-gold-text">{APP_TAGLINE}</span>
+          </span>
+        </Link>
 
-            {/* Desktop Links */}
-            <div className="hidden md:flex gap-6 text-sm">
-              {links.map((link) => (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={`transition hover:text-blue-600 dark:hover:text-blue-400 ${
-                    isActive(link.href)
-                      ? "font-semibold text-blue-600 dark:text-blue-400"
-                      : "text-zinc-700 dark:text-zinc-300"
-                  }`}
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+          {globalNavigation.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`type-nav inline-flex min-h-11 items-center rounded-control px-3 py-2 transition-colors duration-fast ease-academic ${
+                  active
+                    ? "bg-primary font-semibold text-on-primary"
+                    : "text-ink-secondary hover:bg-subtle hover:text-ink"
+                }`}
+              >
+                <span
+                  className={
+                    active
+                      ? "border-b-2 border-gold pb-0.5"
+                      : "border-b-2 border-transparent pb-0.5"
+                  }
                 >
-                  {link.name}
-                </Link>
-              ))}
-            </div>
-
-            {/* Mobile Hamburger */}
-            <button
-              className="md:hidden p-2 rounded hover:bg-gray-100 dark:hover:bg-zinc-800 transition"
-              onClick={() => setOpen(!open)}
-            >
-              {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-
-          {/* Mobile Menu */}
-          {open && (
-            <div className="md:hidden bg-white dark:bg-zinc-900 border-t border-zinc-200 dark:border-zinc-800 shadow-sm">
-              <div className="flex flex-col items-center gap-2 px-4 py-2">
-                {links.map((link) => (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`py-2 px-3 rounded transition hover:bg-gray-100 dark:hover:bg-zinc-800 ${
-                      isActive(link.href)
-                        ? "font-semibold text-blue-600 dark:text-blue-400"
-                        : "text-zinc-700 dark:text-zinc-300"
-                    }`}
-                    onClick={() => setOpen(false)} // close menu on click
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
+                  {item.label}
+                </span>
+              </Link>
+            );
+          })}
         </nav>
-      )}
-    </div>
+
+        <Button
+          id="mobile-menu-toggle"
+          type="button"
+          variant="ghost"
+          size="md"
+          className="!w-11 !px-0 lg:hidden"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+          onClick={() => setOpen((current) => !current)}
+        >
+          {open ? (
+            <X className="size-5" aria-hidden="true" />
+          ) : (
+            <Menu className="size-5" aria-hidden="true" />
+          )}
+        </Button>
+      </div>
+
+      <div
+        id="mobile-navigation"
+        aria-hidden={!open}
+        inert={!open}
+        className={`absolute inset-x-0 top-full overflow-hidden border-b border-line bg-card shadow-card transition-[max-height,opacity,transform] duration-base ease-academic lg:hidden ${
+          open
+            ? "max-h-[30rem] translate-y-0 opacity-100"
+            : "pointer-events-none max-h-0 -translate-y-1 opacity-0"
+        }`}
+      >
+        <nav aria-label="Mobile navigation" className="px-5 pb-4 pt-2 md:px-8">
+          <ul className="mx-auto flex w-full max-w-[var(--layout-page)] flex-col gap-1">
+            {globalNavigation.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    tabIndex={open ? 0 : -1}
+                    aria-current={active ? "page" : undefined}
+                    onClick={() => setOpen(false)}
+                    className={`flex min-h-12 items-center rounded-control border-l-4 px-4 py-3 type-nav transition-colors duration-fast ease-academic ${
+                      active
+                        ? "border-gold bg-primary font-semibold text-on-primary"
+                        : "border-transparent text-ink-secondary hover:bg-subtle hover:text-ink"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+      </div>
+    </header>
   );
 }

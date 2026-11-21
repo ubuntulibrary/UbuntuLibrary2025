@@ -3,6 +3,7 @@
 import { useParams } from "next/navigation";
 import dynamic from "next/dynamic";
 import { GeographySSS3chapters, GeographySSS3basePath } from "../../chapters";
+import { ErrorState } from "@/app/components/ui";
 
 const ReaderClient = dynamic(() => import("@/app/components/common/ReaderClient"), { ssr: false });
 
@@ -13,7 +14,19 @@ export default function ReaderPage() {
   // Get the current chapter data
   const current = GeographySSS3chapters[chapterNumber - 1];
   if (!current) {
-    return <div className="p-8 text-center text-gray-600">Invalid chapter</div>;
+    const catalogHref = GeographySSS3basePath.replace(/\/reader\/?$/, "");
+
+  return (
+    <div className="flex h-dvh items-center justify-center bg-page p-5">
+      <ErrorState
+        title="Chapter not found"
+        description="This chapter is not available in the catalog. Return to the catalog to choose another chapter."
+        homeHref={catalogHref}
+        headingLevel={1}
+        className="w-full max-w-lg"
+      />
+    </div>
+  );
   }
 
   // Determine prev and next chapters (URLs)
@@ -29,6 +42,8 @@ export default function ReaderPage() {
   return (
     <ReaderClient
       file={current.file}
+      title={current.title}
+      chapterNumber={chapterNumber}
       prevChapter={prevChapter}
       nextChapter={nextChapter}
     />
